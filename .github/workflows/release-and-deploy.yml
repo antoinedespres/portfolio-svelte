@@ -5,7 +5,7 @@ on:
     branches: [main]
   # Rebuild on a fresh base image even when the code has not changed.
   schedule:
-    - cron: "7 3 * * 1"
+    - cron: '7 3 * * 1'
   # Lets you run the whole pipeline by hand, so the first deploy can be tested
   # without merging anything.
   workflow_dispatch:
