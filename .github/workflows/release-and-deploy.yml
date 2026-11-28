@@ -3,6 +3,9 @@ name: Release and Deploy
 on:
   push:
     branches: [main]
+  # Rebuild on a fresh base image even when the code has not changed.
+  schedule:
+    - cron: "7 3 * * 1"
   # Lets you run the whole pipeline by hand, so the first deploy can be tested
   # without merging anything.
   workflow_dispatch:
@@ -88,6 +91,7 @@ jobs:
         with:
           context: .
           push: true
+          pull: true
           tags: |
             ghcr.io/${{ github.repository }}:${{ needs.version-and-tag.outputs.version }}
             ghcr.io/${{ github.repository }}:latest
